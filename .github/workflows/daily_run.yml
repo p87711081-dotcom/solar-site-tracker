@@ -22,4 +22,11 @@ jobs:
 
       - name: Run daily strategy script
         run: python daily_strategy.py
+      - name: Upload daily strategy report
+        uses: actions/upload-artifact@v7
+        with:
+          name: daily-strategy-report
+          path: daily_strategy_report.json
+          retention-days: 30
+
         
