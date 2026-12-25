@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Accra-Pilot-01 energy dashboard</title>
+<meta name="claude:search" content="Dark mobile energy cost dashboard for a solar and battery pilot site. It shows weekly actual, expected and estimated savings figures with a daily actual versus expected bar chart, using simulated pilot data with a 25% target savings.">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:#0c1826;color:#eef4fb;font-family:Sora,system-ui,sans-serif;overflow-x:hidden}
+</style>
+</head>
+<body>
+<main class="mx-auto max-w-xl px-4 py-5 space-y-4">
+  <header class="space-y-2">
+    <p class="inline-block rounded-md border border-[#f5b942] px-2 py-1 text-xs text-[#f5b942]">Simulated Pilot Data (25% target savings)</p>
+    <h1 class="text-2xl font-bold">Accra-Pilot-01</h1>
+    <p class="text-sm text-[#9fb3c8]">100 kW solar, 200 kWh battery<br>Grid $0.22/kWh, diesel $1.15/L</p>
+  </header>
+
+  <section class="rounded-2xl bg-[#2dd4a7] p-5 text-[#062a20]">
+    <h2 class="text-sm font-semibold">Estimated weekly savings (25% target)</h2>
+    <p class="mt-1 text-5xl font-bold tabular-nums">$246.15</p>
+  </section>
+
+  <section class="grid grid-cols-2 gap-3">
+    <div class="rounded-xl bg-[#16283c] p-4 border-t-4 border-[#ff8a5b]">
+      <h2 class="text-xs text-[#9fb3c8]">Actual weekly cost</h2>
+      <p class="mt-1 text-2xl font-semibold tabular-nums">$984.65</p>
+    </div>
+    <div class="rounded-xl bg-[#16283c] p-4 border-t-4 border-[#2dd4a7]">
+      <h2 class="text-xs text-[#9fb3c8]">Expected weekly cost</h2>
+      <p class="mt-1 text-2xl font-semibold tabular-nums">$738.50</p>
+    </div>
+  </section>
+
+  <section class="rounded-xl bg-[#16283c] p-3">
+    <h2 class="mb-2 text-sm font-semibold">Daily cost, Dec 18–24, 2026</h2>
+    <div class="relative h-72 w-full"><canvas id="c" role="img" aria-label="Bar chart of daily actual and expected cost, December 18 to 24"></canvas></div>
+    <p id="err" class="hidden text-sm text-[#f5b942]">The chart didn’t load. Check your connection and reload.</p>
+  </section>
+
+  <p class="text-xs leading-relaxed text-[#9fb3c8]">Expected cost is set at 75% of actual cost. The 25% saving is a target for the pilot, not a measured result.</p>
+</main>
+<script>
+try{
+Chart.defaults.color='#9fb3c8';
+Chart.defaults.font.family='Sora, system-ui, sans-serif';
+new Chart(document.getElementById('c'),{type:'bar',data:{
+labels:['18','19','20','21','22','23','24'],
+datasets:[
+{label:'Actual',data:[136.35,151,120.45,143.1,156.65,129.5,147.6],backgroundColor:'#ff8a5b',borderRadius:3},
+{label:'Expected',data:[102.26,113.25,90.34,107.33,117.49,97.13,110.7],backgroundColor:'#2dd4a7',borderRadius:3}]},
+options:{maintainAspectRatio:false,interaction:{mode:'index',intersect:false},
+plugins:{legend:{position:'bottom',labels:{boxWidth:12}},tooltip:{callbacks:{title:i=>'Dec '+i[0].label,label:i=>i.dataset.label+': $'+i.parsed.y.toFixed(2)}}},
+scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:'#263b54'},ticks:{callback:v=>'$'+v}}}}});
+}catch(e){document.getElementById('err').classList.remove('hidden');}
+</script>
+</body>
+</html>
