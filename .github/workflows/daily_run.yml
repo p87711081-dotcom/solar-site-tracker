@@ -40,4 +40,5 @@ jobs:
           git add daily_strategy_report.json
           git diff --staged --quiet || git commit -m "Update daily strategy report [skip ci]"
           git push
-          
+
+
