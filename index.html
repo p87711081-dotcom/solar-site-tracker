@@ -73,6 +73,9 @@ const FALLBACK = {
   actualSeries: [136.35,151,120.45,143.1,156.65,129.5,147.6],
   expectedSeries: [102.26,113.25,90.34,107.33,117.49,97.13,110.7],
   tooltipPrefix: 'Dec ',
+  unit: '$',
+  seriesA: 'Actual',
+  seriesB: 'Expected',
   footnote: 'Expected cost is set at 75% of actual cost. The 25% saving is a target for the pilot, not a measured result.',
   whatsapp: ''
 };
@@ -83,13 +86,16 @@ function renderChart(cfg) {
   Chart.defaults.color = '#9fb3c8';
   Chart.defaults.font.family = 'Sora, system-ui, sans-serif';
   if (chartInstance) chartInstance.destroy();
+  const unit = cfg.unit || '$';
+  const formatVal = v => unit === 'kW' ? `${Number(v).toFixed(0)} kW` : `$${Number(v).toFixed(2)}`;
+
   chartInstance = new Chart(document.getElementById('c'), {
     type: 'bar',
     data: {
       labels: cfg.labels,
       datasets: [
-        { label: 'Actual', data: cfg.actualSeries, backgroundColor: '#ff8a5b', borderRadius: 3 },
-        { label: 'Expected', data: cfg.expectedSeries, backgroundColor: '#2dd4a7', borderRadius: 3 }
+        { label: cfg.seriesA || 'Actual', data: cfg.actualSeries, backgroundColor: '#ff8a5b', borderRadius: 3 },
+        { label: cfg.seriesB || 'Expected', data: cfg.expectedSeries, backgroundColor: '#2dd4a7', borderRadius: 3 }
       ]
     },
     options: {
@@ -100,13 +106,19 @@ function renderChart(cfg) {
         tooltip: {
           callbacks: {
             title: i => cfg.tooltipPrefix + i[0].label,
-            label: i => i.dataset.label + ': $' + Number(i.parsed.y).toFixed(2)
+            label: i => `${i.dataset.label}: ${formatVal(i.parsed.y)}`
           }
         }
       },
       scales: {
         x: { grid: { display: false } },
-        y: { beginAtZero: true, grid: { color: '#263b54' }, ticks: { callback: v => '$' + v } }
+        y: {
+          beginAtZero: true,
+          grid: { color: '#263b54' },
+          ticks: {
+            callback: v => unit === 'kW' ? `${v} kW` : `$${v}`
+          }
+        }
       }
     }
   });
@@ -162,7 +174,9 @@ function siteToView(site, generatedAt) {
     actualSeries: hourly.map(h => h.load_kw),
     expectedSeries: hourly.map(h => h.grid_used_kw),
     tooltipPrefix: 'Hour ',
-    tooltipUnit: 'kW',
+    unit: 'kW',
+    seriesA: 'Site load (kW)',
+    seriesB: 'Grid used (kW)',
     footnote: 'Projected from Open-Meteo solar forecast and site tariff/battery inputs in daily_strategy_report.json.',
     whatsapp: site.whatsapp_summary || ''
   };
@@ -208,3 +222,5 @@ init();
 </body>
 </html>
 
+
+  
