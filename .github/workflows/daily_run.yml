@@ -1,5 +1,8 @@
 name: Daily Solar Strategy Run
 
+permissions:
+  contents: write
+
 on:
   schedule:
     - cron: "0 6 * * *" # 06:00 UTC daily
@@ -22,6 +25,7 @@ jobs:
 
       - name: Run daily strategy script
         run: python daily_strategy.py
+
       - name: Upload daily strategy report
         uses: actions/upload-artifact@v7
         with:
@@ -29,4 +33,11 @@ jobs:
           path: daily_strategy_report.json
           retention-days: 30
 
-        
+      - name: Commit updated report to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add daily_strategy_report.json
+          git diff --staged --quiet || git commit -m "Update daily strategy report [skip ci]"
+          git push
+          
