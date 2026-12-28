@@ -1,0 +1,232 @@
+{
+  "generated_at": "2026-12-28T21:09:33.456903+00:00",
+  "sites": [
+    {
+      "name": "Accra-Pilot-01",
+      "avg_shortwave_radiation_wm2": 169.17,
+      "baseline_cost_usd": 188.89,
+      "optimized_cost_usd": 136.05,
+      "estimated_daily_savings_usd": 52.84,
+      "estimated_weekly_savings_usd": 369.88,
+      "hourly_plan": [
+        {
+          "hour": "00:00",
+          "solar_kw": 0.0,
+          "load_kw": 18,
+          "action": "hold_battery_use_grid",
+          "battery_soc_pct": 50.0,
+          "battery_delta_kwh": 0.0,
+          "grid_used_kw": 18.0
+        },
+        {
+          "hour": "01:00",
+          "solar_kw": 0.0,
+          "load_kw": 16,
+          "action": "hold_battery_use_grid",
+          "battery_soc_pct": 50.0,
+          "battery_delta_kwh": 0.0,
+          "grid_used_kw": 16.0
+        },
+        {
+          "hour": "02:00",
+          "solar_kw": 0.0,
+          "load_kw": 15,
+          "action": "hold_battery_use_grid",
+          "battery_soc_pct": 50.0,
+          "battery_delta_kwh": 0.0,
+          "grid_used_kw": 15.0
+        },
+        {
+          "hour": "03:00",
+          "solar_kw": 0.0,
+          "load_kw": 15,
+          "action": "hold_battery_use_grid",
+          "battery_soc_pct": 50.0,
+          "battery_delta_kwh": 0.0,
+          "grid_used_kw": 15.0
+        },
+        {
+          "hour": "04:00",
+          "solar_kw": 0.0,
+          "load_kw": 18,
+          "action": "hold_battery_use_grid",
+          "battery_soc_pct": 50.0,
+          "battery_delta_kwh": 0.0,
+          "grid_used_kw": 18.0
+        },
+        {
+          "hour": "05:00",
+          "solar_kw": 0.0,
+          "load_kw": 25,
+          "action": "hold_battery_use_grid",
+          "battery_soc_pct": 50.0,
+          "battery_delta_kwh": 0.0,
+          "grid_used_kw": 25.0
+        },
+        {
+          "hour": "06:00",
+          "solar_kw": 0.0,
+          "load_kw": 38,
+          "action": "hold_battery_use_grid",
+          "battery_soc_pct": 50.0,
+          "battery_delta_kwh": 0.0,
+          "grid_used_kw": 38.0
+        },
+        {
+          "hour": "07:00",
+          "solar_kw": 2.5,
+          "load_kw": 52,
+          "action": "hold_battery_use_grid",
+          "battery_soc_pct": 50.0,
+          "battery_delta_kwh": 0.0,
+          "grid_used_kw": 49.5
+        },
+        {
+          "hour": "08:00",
+          "solar_kw": 8.27,
+          "load_kw": 60,
+          "action": "hold_battery_use_grid",
+          "battery_soc_pct": 50.0,
+          "battery_delta_kwh": 0.0,
+          "grid_used_kw": 51.73
+        },
+        {
+          "hour": "09:00",
+          "solar_kw": 25.97,
+          "load_kw": 65,
+          "action": "hold_battery_use_grid",
+          "battery_soc_pct": 50.0,
+          "battery_delta_kwh": 0.0,
+          "grid_used_kw": 39.03
+        },
+        {
+          "hour": "10:00",
+          "solar_kw": 33.07,
+          "load_kw": 68,
+          "action": "hold_battery_use_grid",
+          "battery_soc_pct": 50.0,
+          "battery_delta_kwh": 0.0,
+          "grid_used_kw": 34.93
+        },
+        {
+          "hour": "11:00",
+          "solar_kw": 49.69,
+          "load_kw": 70,
+          "action": "hold_battery_use_grid",
+          "battery_soc_pct": 50.0,
+          "battery_delta_kwh": 0.0,
+          "grid_used_kw": 20.31
+        },
+        {
+          "hour": "12:00",
+          "solar_kw": 50.0,
+          "load_kw": 68,
+          "action": "hold_battery_use_grid",
+          "battery_soc_pct": 50.0,
+          "battery_delta_kwh": 0.0,
+          "grid_used_kw": 18.0
+        },
+        {
+          "hour": "13:00",
+          "solar_kw": 42.35,
+          "load_kw": 66,
+          "action": "hold_battery_use_grid",
+          "battery_soc_pct": 50.0,
+          "battery_delta_kwh": 0.0,
+          "grid_used_kw": 23.65
+        },
+        {
+          "hour": "14:00",
+          "solar_kw": 42.43,
+          "load_kw": 64,
+          "action": "hold_battery_use_grid",
+          "battery_soc_pct": 50.0,
+          "battery_delta_kwh": 0.0,
+          "grid_used_kw": 21.57
+        },
+        {
+          "hour": "15:00",
+          "solar_kw": 35.88,
+          "load_kw": 60,
+          "action": "hold_battery_use_grid",
+          "battery_soc_pct": 50.0,
+          "battery_delta_kwh": 0.0,
+          "grid_used_kw": 24.12
+        },
+        {
+          "hour": "16:00",
+          "solar_kw": 17.78,
+          "load_kw": 55,
+          "action": "hold_battery_use_grid",
+          "battery_soc_pct": 50.0,
+          "battery_delta_kwh": 0.0,
+          "grid_used_kw": 37.22
+        },
+        {
+          "hour": "17:00",
+          "solar_kw": 7.49,
+          "load_kw": 62,
+          "action": "hold_battery_use_grid",
+          "battery_soc_pct": 50.0,
+          "battery_delta_kwh": 0.0,
+          "grid_used_kw": 54.51
+        },
+        {
+          "hour": "18:00",
+          "solar_kw": 1.25,
+          "load_kw": 72,
+          "action": "discharge_battery_and_grid",
+          "battery_soc_pct": 20.0,
+          "battery_delta_kwh": -60.0,
+          "grid_used_kw": 10.75
+        },
+        {
+          "hour": "19:00",
+          "solar_kw": 0.0,
+          "load_kw": 68,
+          "action": "discharge_battery_and_grid",
+          "battery_soc_pct": 20.0,
+          "battery_delta_kwh": -0.0,
+          "grid_used_kw": 68.0
+        },
+        {
+          "hour": "20:00",
+          "solar_kw": 0.0,
+          "load_kw": 54,
+          "action": "discharge_battery_and_grid",
+          "battery_soc_pct": 20.0,
+          "battery_delta_kwh": -0.0,
+          "grid_used_kw": 54.0
+        },
+        {
+          "hour": "21:00",
+          "solar_kw": 0.0,
+          "load_kw": 40,
+          "action": "discharge_battery_and_grid",
+          "battery_soc_pct": 20.0,
+          "battery_delta_kwh": -0.0,
+          "grid_used_kw": 40.0
+        },
+        {
+          "hour": "22:00",
+          "solar_kw": 0.0,
+          "load_kw": 28,
+          "action": "gentle_discharge_and_grid",
+          "battery_soc_pct": 20.0,
+          "battery_delta_kwh": -0.0,
+          "grid_used_kw": 28.0
+        },
+        {
+          "hour": "23:00",
+          "solar_kw": 0.0,
+          "load_kw": 22,
+          "action": "gentle_discharge_and_grid",
+          "battery_soc_pct": 20.0,
+          "battery_delta_kwh": -0.0,
+          "grid_used_kw": 22.0
+        }
+      ],
+      "whatsapp_summary": "*Accra-Pilot-01 \u2014 Daily 6:00 AM Dispatch Plan*\n\u2022 *Morning/Afternoon (07:00\u201317:59):* Run on solar & charge battery to 95%. Hold charge for evening peak.\n\u2022 *Peak Evening (18:00\u201321:59):* Discharge battery first to cut peak ECG/diesel spend.\n\u2022 *Overnight (22:00\u201306:59):* Use ECG grid; let battery rest down to ~30% so morning sun has room.\n\u2022 *Est. Savings Today:* $52.84"
+    }
+  ]
+}
