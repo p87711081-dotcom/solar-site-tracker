@@ -185,7 +185,7 @@ function siteToView(site, generatedAt) {
 async function init() {
   applyView(FALLBACK);
   try {
-    const res = await fetch('./daily_strategy_report.json', { cache: 'no-store' });
+    const res = await fetch('./daily_strategy_report.json?t=' + Date.now(), { cache: 'no-store' });
     if (!res.ok) return;
     const report = await res.json();
     const sites = (report.sites || []).filter(s => typeof s.baseline_cost_usd === 'number');
